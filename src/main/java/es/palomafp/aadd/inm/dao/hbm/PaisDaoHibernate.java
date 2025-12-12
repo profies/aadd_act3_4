@@ -18,7 +18,6 @@ import es.palomafp.aadd.inm.vo.Pais;
  * @date 31 oct 2025
  */
 public class PaisDaoHibernate implements IPaisDAO {
-	private Transaction transaccion = null;
 
 	@Override
 	public List<Pais> obtenerListaPaisesAmericanosEmpiezanSa() {
@@ -45,6 +44,7 @@ public class PaisDaoHibernate implements IPaisDAO {
 
 	@Override
 	public void actualizarPais(Pais pais) {
+		Transaction transaccion = null;
 
 		// try con recursos "cerrables": Session
 		try (Session sesion = GestorSesionesHibernate.getSession();) {

@@ -17,10 +17,10 @@ import es.palomafp.aadd.inm.vo.Continente;
  * @date 31 oct 2025
  */
 public class ContinenteDaoHibernate implements IContinenteDAO {
-	private Transaction transaccion = null;
 
 	@Override
 	public void anyadirContinente(Continente continente) {
+		Transaction transaccion = null;
 
 		// try con recursos "cerrables": Connection, Statement
 		try (Session sesion = GestorSesionesHibernate.getSession();) {
@@ -36,6 +36,7 @@ public class ContinenteDaoHibernate implements IContinenteDAO {
 
 	@Override
 	public void eliminarContinentePorCodigo(String codigo) {
+		Transaction transaccion = null;
 
 		try (Session sesion = GestorSesionesHibernate.getSession();) {
 			transaccion = sesion.beginTransaction();
