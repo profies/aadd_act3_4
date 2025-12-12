@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="connection.url">jdbc:mysql://192.168.1.36:3306/Mapa_Mundi</property>
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+ 
+        <property name="dialect">org.hibernate.dialect.MySQLDialect</property>
+ 
+        <property name="connection.username">root</property>
+        <property name="connection.password">mysql_123</property>
+
+        <!-- DB schema will be updated if needed -->
+        <property name="hbm2ddl.auto">none</property>
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+
+		<!-- En tu hibernate.cfg.xml, AÑADE esto: -->
+		<property name="hibernate.jpa.compliance.proxy">true</property>
+		<property name="hibernate.allow_instantiation_without_explicit_id">false</property>
+		<property name="hibernate.bytecode.provider">bytebuddy</property>  <!-- o "javassist" --> 
+		
+		      <!-- Propiedades adicionales importantes -->
+        <property name="hibernate.enable_lazy_load_no_trans">false</property>
+        <property name="hibernate.max_fetch_depth">3</property>
+        <property name="hibernate.jdbc.batch_size">10</property>
+        <property name="hibernate.order_updates">true</property>
+        <property name="hibernate.order_inserts">true</property>
+        
+        <!-- Configuración específica de Hibernate 7 -->
+        <property name="jakarta.persistence.lock.timeout">0</property>
+        <property name="jakarta.persistence.query.timeout">0</property>
+        
+        <!-- Estadísticas para debug (opcional) -->
+        <property name="hibernate.generate_statistics">false</property>
+        <property name="hibernate.session.events.log">false</property>
+
+		<!-- Mapeo de clases -->
+        <mapping class="es.palomafp.aadd.inm.vo.Continente"></mapping>
+        <mapping class="es.palomafp.aadd.inm.vo.Pais"></mapping>
+
+ 
+    </session-factory>
+</hibernate-configuration>
